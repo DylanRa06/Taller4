@@ -2,14 +2,19 @@
   "name": "backend-inventario",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "prisma generate && node --watch --import tsx src/index.ts",
+    "start": "prisma generate && node --import tsx src/index.ts",
+    "generate": "prisma generate",
+    "migrate": "prisma migrate deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "preparar": "node --import tsx src/preparar.ts && prisma migrate deploy && prisma generate"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
@@ -26,5 +31,6 @@
     "prisma": "^7.10.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
-  }
+  },
+  "private": true
 }

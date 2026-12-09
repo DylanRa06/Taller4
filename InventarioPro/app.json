@@ -20,6 +20,15 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Permite que InventarioPro use la c\u00e1mara para fotografiar tus productos.",
+          "microphonePermission": false
+        }
+      ]
+    ]
   }
 }
